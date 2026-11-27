@@ -3,245 +3,189 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A kilómetros de ti</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: #080b14;
-  color: #fff;
-  font-family: Georgia, serif;
-  overflow-x: hidden;
-}
-
-.screen {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 30px 22px;
-  position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 50% 45%, #20253c 0%, #101525 40%, #080b14 78%);
-}
-
-.stars {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    radial-gradient(1px 1px at 15% 20%, white 99%, transparent),
-    radial-gradient(2px 2px at 80% 30%, #a9baff 99%, transparent),
-    radial-gradient(1px 1px at 40% 70%, white 99%, transparent),
-    radial-gradient(1px 1px at 90% 80%, white 99%, transparent),
-    radial-gradient(2px 2px at 25% 85%, #a9baff 99%, transparent);
-  background-size: 180px 180px;
-  opacity: .7;
-  animation: glow 4s infinite alternate;
-}
-
-@keyframes glow {
-  from { opacity: .35; }
-  to { opacity: .85; }
-}
-
-.content {
-  z-index: 1;
-  max-width: 500px;
-  width: 100%;
-}
-
-.small {
-  color: #a8b2cf;
-  letter-spacing: 5px;
-  font-size: 10px;
-  text-transform: uppercase;
-}
-
-h1 {
-  font-size: clamp(42px, 12vw, 65px);
-  line-height: 1.05;
-  letter-spacing: 2px;
-  font-weight: normal;
-  margin: 25px 0 15px;
-  text-shadow: 0 0 30px #8799cf66;
-}
-
-.subtitle {
-  color: #c1c6d6;
-  font-size: 15px;
-  letter-spacing: 2px;
-}
-
-.line {
-  width: 75px;
-  height: 1px;
-  background: #8799cf;
-  margin: 30px auto;
-}
-
-.cities {
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  margin: 45px 0;
-}
-
-.city {
-  color: #e2e6f4;
-  font-size: 20px;
-}
-
-.city span {
-  display: block;
-  color: #8e9abb;
-  font-family: Arial, sans-serif;
-  font-size: 10px;
-  letter-spacing: 3px;
-  margin-top: 9px;
-}
-
-.distance {
-  color: #a6b1d0;
-  font-size: 12px;
-  letter-spacing: 2px;
-}
-
-button {
-  background: transparent;
-  border: 1px solid #8799cf;
-  color: white;
-  padding: 16px 42px;
-  font-size: 12px;
-  letter-spacing: 4px;
-  cursor: pointer;
-  transition: .3s;
-  font-family: Arial, sans-serif;
-}
-
-button:hover {
-  background: #8799cf22;
-  box-shadow: 0 0 25px #8799cf66;
-}
-
-.note {
-  color: #8992aa;
-  font-size: 12px;
-  margin-top: 35px;
-  font-style: italic;
-}
-
-.hidden {
-  display: none;
-}
-
-#intro h2 {
-  font-size: 34px;
-  font-weight: normal;
-  margin-bottom: 25px;
-}
-
-.story {
-  color: #c2c8d8;
-  font-family: Arial, sans-serif;
-  font-size: 15px;
-  line-height: 1.9;
-  margin-bottom: 35px;
-}
-
-#intro .small {
-  margin-bottom: 25px;
-}
-
+*{box-sizing:border-box}
+body{margin:0;background:#080b13;color:#f4f3f5;font-family:Georgia,serif}
+.screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:30px 22px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#20263d,#0c1020 60%,#070910)}
+.stars{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 15% 20%,white 99%,transparent),radial-gradient(2px 2px at 80% 30%,#aabaff 99%,transparent),radial-gradient(1px 1px at 40% 70%,white 99%,transparent),radial-gradient(1px 1px at 90% 80%,white 99%,transparent);background-size:190px 190px;animation:twinkle 4s infinite alternate}
+@keyframes twinkle{from{opacity:.2}to{opacity:.85}}
+.content{position:relative;z-index:1;width:100%;max-width:480px;text-align:center}
+.hidden{display:none!important}
+.eyebrow{font:10px Arial,sans-serif;letter-spacing:4px;color:#aab8e0;text-transform:uppercase}
+h1{font-size:clamp(39px,11vw,62px);font-weight:normal;line-height:1.05;margin:27px 0 16px;text-shadow:0 0 28px #8799cf66}
+h2{font-size:32px;font-weight:normal;line-height:1.2}
+p{font-family:Arial,sans-serif;color:#c5cada;font-size:15px;line-height:1.8}
+.line{width:65px;height:1px;background:#a0b0e1;margin:26px auto}
+button{width:100%;padding:16px;margin-top:12px;background:#151c30;border:1px solid #8799cf;color:white;font:12px Arial,sans-serif;letter-spacing:2px;cursor:pointer;transition:.2s}
+button:active{background:#344263}
+button:hover{background:#27324c}
+button.secondary{background:transparent;border-color:#48516b;color:#c9cee0}
+.card{background:#111827d9;border:1px solid #3c4765;padding:23px;margin:22px 0;text-align:left;border-radius:4px}
+.card p{margin:8px 0}
+.tag{color:#aab8e0;font:10px Arial,sans-serif;letter-spacing:3px}
+.quote{font-size:20px;line-height:1.65;color:#f3f0fa;text-align:center}
+.status{display:flex;justify-content:space-between;font:11px Arial,sans-serif;letter-spacing:1px;color:#aab8e0;margin-bottom:25px}
+.bar{height:4px;background:#252d43;margin-top:10px}
+.fill{height:4px;width:0;background:#aab8e0;transition:.4s}
+.choice{text-align:left;letter-spacing:1px;font-size:12px}
+.note{font-size:12px;color:#8993ae;font-style:italic;margin-top:28px}
 </style>
 </head>
-
 <body>
 
+<div class="stars"></div>
+
 <section class="screen" id="home">
-  <div class="stars"></div>
-
-  <div class="content">
-    <div class="small">Una historia por descubrir</div>
-
-    <h1>A KILÓMETROS<br>DE TI</h1>
-
-    <div class="subtitle">
-      Dos ciudades. Dos caminos. Un secreto.
-    </div>
-
-    <div class="line"></div>
-
-    <div class="cities">
-      <div class="city">
-        MADRID
-        <span>ÉL</span>
-      </div>
-
-      <div class="distance">✦</div>
-
-      <div class="city">
-        VALENCIA
-        <span>EL OTRO LADO</span>
-      </div>
-    </div>
-
-    <button onclick="startGame()">
-      COMENZAR
-    </button>
-
-    <div class="note">
-      Algunas historias comienzan sin avisar...
-    </div>
-  </div>
+<div class="content">
+<div class="eyebrow">Una aventura entre dos ciudades</div>
+<h1>A KILÓMETROS<br>DE TI</h1>
+<p>Dos ciudades. Dos caminos.<br>Una historia que todavía no ha terminado.</p>
+<div class="line"></div>
+<p style="letter-spacing:3px">MADRID ✦ VALENCIA</p>
+<button onclick="show('intro')">COMENZAR AVENTURA</button>
+<div class="note">Algunas historias comienzan con un simple mensaje...</div>
+</div>
 </section>
 
 <section class="screen hidden" id="intro">
-  <div class="stars"></div>
+<div class="content">
+<div class="eyebrow">Prólogo · Dos caminos</div>
+<h2>Todo comenzó con un mensaje...</h2>
+<div class="line"></div>
+<p>Hay encuentros que parecen casualidad. Personas que aparecen cuando menos te lo esperas.</p>
+<p>Dos ciudades separadas por kilómetros. Y dos personas que, sin saberlo, estaban a punto de comenzar algo diferente.</p>
+<p>Pero esta historia tiene un pequeño detalle...</p>
+<div class="card">
+<p class="quote">«Tú fuiste quien escribió primero, Okarun».</p>
+</div>
+<button onclick="show('character')">DESCUBRIR MI PERSONAJE</button>
+</div>
+</section>
 
-  <div class="content">
-    <div class="small">Capítulo 01 · El comienzo</div>
+<section class="screen hidden" id="character">
+<div class="content">
+<div class="eyebrow">Registro de jugador</div>
+<h2>Tu identidad</h2>
+<div class="card">
+<div class="tag">PROTAGONISTA</div>
+<h2>Mi Okarun</h2>
+<p>Ubicación: Madrid</p>
+<p>Estado: Aventura iniciada</p>
+<p>Objetivo: Descubrir quién está detrás de esta historia.</p>
+</div>
+<div class="card">
+<div class="tag">PERSONAJE MISTERIOSO</div>
+<h2>Mi Minion</h2>
+<p>Ubicación: Valencia</p>
+<p>Estado: Observando desde la distancia</p>
+<p>Objetivo: Dejar pistas sin revelar todos sus secretos.</p>
+</div>
+<button onclick="show('mission')">ACEPTAR MI DESTINO</button>
+</div>
+</section>
 
-    <h2>Todo comienza<br>con una casualidad...</h2>
+<section class="screen hidden" id="mission">
+<div class="content">
+<div class="status">
+<span>NIVEL 01 · MI OKARUN</span>
+<span id="xp">0 XP</span>
+</div>
+<div class="bar"><div class="fill" id="progress"></div></div>
+<div class="eyebrow">Misión 001</div>
+<h2>El primer movimiento</h2>
+<p>Una notificación aparece en tu teléfono. El remitente es alguien que parece tener algo que decir.</p>
+<div class="card">
+<div class="tag">MENSAJE RECUPERADO · TIKTOK</div>
+<p class="quote">«Pensaba que ya no quedaban cosas interesantes... pero veo que me equivocaba».</p>
+<p style="text-align:right;font-size:11px">— Mi Okarun</p>
+</div>
+<p>La primera pista está delante de ti. ¿Qué decides hacer?</p>
+<button class="choice" onclick="choose('search')">INVESTIGAR EL MENSAJE</button>
+<button class="choice secondary" onclick="choose('memory')">BUSCAR EN LOS RECUERDOS</button>
+</div>
+</section>
 
-    <div class="line"></div>
+<section class="screen hidden" id="archive">
+<div class="content">
+<div class="status">
+<span>ARCHIVO DESBLOQUEADO</span>
+<span id="xp2">50 XP</span>
+</div>
+<div class="eyebrow">Archivo secreto · Hace un año</div>
+<h2>Una pista olvidada</h2>
+<p>Al investigar los mensajes antiguos, aparece una conversación que llevaba demasiado tiempo esperando.</p>
+<div class="card">
+<div class="tag">MENSAJE ANTIGUO</div>
+<p class="quote">«No sé qué me gustan más, si tus ojos o tus labios».</p>
+<p style="text-align:right;font-size:11px">— Mi Okarun</p>
+</div>
+<p>Un año antes de que comenzara esta nueva aventura, ya había una pequeña historia esperando a ser descubierta.</p>
+<p>Puede que lo recuerdes. Puede que no. Pero Mi Minion sí lo recuerda.</p>
+<button onclick="show('decision')">CONTINUAR INVESTIGANDO</button>
+</div>
+</section>
 
-    <div class="story">
-      Hay miles de personas en el mundo.<br>
-      Miles de lugares por descubrir.<br><br>
+<section class="screen hidden" id="decision">
+<div class="content">
+<div class="eyebrow">Misión 002 · Una elección</div>
+<h2>¿Qué harás con este recuerdo?</h2>
+<p>Has encontrado algo que quizá creías olvidado. Ahora tienes que decidir cómo responder.</p>
+<button class="choice" onclick="finish('atrevido')">SEGUIRLE EL JUEGO A MI MINION</button>
+<button class="choice" onclick="finish('misterio')">HACER COMO SI NO HUBIERA PASADO NADA</button>
+<button class="choice secondary" onclick="finish('recuerdo')">RECONOCER QUE TODAVÍA LO RECUERDO</button>
+</div>
+</section>
 
-      Y, sin embargo, a veces el destino
-      decide cruzar dos caminos que
-      parecen estar demasiado lejos.<br><br>
-
-      Madrid y Valencia.<br>
-      Una distancia. Una historia.<br><br>
-
-      Pero antes de descubrir qué ocurre,
-      tendrás que aceptar una misión.
-    </div>
-
-    <button onclick="alert('Tu primera misión está a punto de desbloquearse... ❤️')">
-      CONTINUAR
-    </button>
-  </div>
+<section class="screen hidden" id="ending">
+<div class="content">
+<div class="eyebrow">Capítulo 01 · Completado</div>
+<h2>Hay historias que vuelven...</h2>
+<div class="line"></div>
+<p id="response"></p>
+<div class="card">
+<p class="quote">«Y pensar que todo empezó con un mensaje...»</p>
+<p style="text-align:center">— Mi Minion</p>
+</div>
+<div class="status">
+<span>EXPERIENCIA CONSEGUIDA</span>
+<span>150 XP</span>
+</div>
+<div class="bar"><div class="fill" style="width:100%"></div></div>
+<h2 style="font-size:23px">Capítulo 02</h2>
+<p>La distancia entre Madrid y Valencia esconde más secretos de los que imaginas.</p>
+<button onclick="alert('El siguiente capítulo se está preparando. ¡La aventura continúa!')">VER SIGUIENTE CAPÍTULO</button>
+<div class="note">Continuará...</div>
+</div>
 </section>
 
 <script>
-function startGame() {
-  document.getElementById("home").classList.add("hidden");
-  document.getElementById("intro").classList.remove("hidden");
+let experience=0;
+
+function show(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+ window.scrollTo(0,0);
+}
+
+function choose(choice){
+ experience=50;
+ document.getElementById('xp').textContent=experience+' XP';
+ document.getElementById('progress').style.width='33%';
+ show('archive');
+ document.getElementById('xp2').textContent=experience+' XP';
+}
+
+function finish(choice){
+ let messages={
+ atrevido:'Parece que Okarun no tiene miedo de seguir el juego. Mi Minion tiene preparada otra sorpresa.',
+ misterio:'A veces los misterios son más divertidos cuando no se resuelven demasiado rápido. Mi Minion sonríe desde Valencia.',
+ recuerdo:'Hay mensajes que se quedan guardados, aunque pase un año. Y quizá algunos merecen una segunda oportunidad.'
+ };
+ document.getElementById('response').textContent=messages[choice];
+ show('ending');
 }
 </script>
-
 </body>
 </html>
