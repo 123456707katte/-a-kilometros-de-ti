@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A kilómetros de ti</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #080b14;
+  color: #fff;
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+}
+
+.screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px 22px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 45%, #20253c 0%, #101525 40%, #080b14 78%);
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 15% 20%, white 99%, transparent),
+    radial-gradient(2px 2px at 80% 30%, #a9baff 99%, transparent),
+    radial-gradient(1px 1px at 40% 70%, white 99%, transparent),
+    radial-gradient(1px 1px at 90% 80%, white 99%, transparent),
+    radial-gradient(2px 2px at 25% 85%, #a9baff 99%, transparent);
+  background-size: 180px 180px;
+  opacity: .7;
+  animation: glow 4s infinite alternate;
+}
+
+@keyframes glow {
+  from { opacity: .35; }
+  to { opacity: .85; }
+}
+
+.content {
+  z-index: 1;
+  max-width: 500px;
+  width: 100%;
+}
+
+.small {
+  color: #a8b2cf;
+  letter-spacing: 5px;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(42px, 12vw, 65px);
+  line-height: 1.05;
+  letter-spacing: 2px;
+  font-weight: normal;
+  margin: 25px 0 15px;
+  text-shadow: 0 0 30px #8799cf66;
+}
+
+.subtitle {
+  color: #c1c6d6;
+  font-size: 15px;
+  letter-spacing: 2px;
+}
+
+.line {
+  width: 75px;
+  height: 1px;
+  background: #8799cf;
+  margin: 30px auto;
+}
+
+.cities {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin: 45px 0;
+}
+
+.city {
+  color: #e2e6f4;
+  font-size: 20px;
+}
+
+.city span {
+  display: block;
+  color: #8e9abb;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 9px;
+}
+
+.distance {
+  color: #a6b1d0;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+button {
+  background: transparent;
+  border: 1px solid #8799cf;
+  color: white;
+  padding: 16px 42px;
+  font-size: 12px;
+  letter-spacing: 4px;
+  cursor: pointer;
+  transition: .3s;
+  font-family: Arial, sans-serif;
+}
+
+button:hover {
+  background: #8799cf22;
+  box-shadow: 0 0 25px #8799cf66;
+}
+
+.note {
+  color: #8992aa;
+  font-size: 12px;
+  margin-top: 35px;
+  font-style: italic;
+}
+
+.hidden {
+  display: none;
+}
+
+#intro h2 {
+  font-size: 34px;
+  font-weight: normal;
+  margin-bottom: 25px;
+}
+
+.story {
+  color: #c2c8d8;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 35px;
+}
+
+#intro .small {
+  margin-bottom: 25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<section class="screen" id="home">
+  <div class="stars"></div>
+
+  <div class="content">
+    <div class="small">Una historia por descubrir</div>
+
+    <h1>A KILÓMETROS<br>DE TI</h1>
+
+    <div class="subtitle">
+      Dos ciudades. Dos caminos. Un secreto.
+    </div>
+
+    <div class="line"></div>
+
+    <div class="cities">
+      <div class="city">
+        MADRID
+        <span>ÉL</span>
+      </div>
+
+      <div class="distance">✦</div>
+
+      <div class="city">
+        VALENCIA
+        <span>EL OTRO LADO</span>
+      </div>
+    </div>
+
+    <button onclick="startGame()">
+      COMENZAR
+    </button>
+
+    <div class="note">
+      Algunas historias comienzan sin avisar...
+    </div>
+  </div>
+</section>
+
+<section class="screen hidden" id="intro">
+  <div class="stars"></div>
+
+  <div class="content">
+    <div class="small">Capítulo 01 · El comienzo</div>
+
+    <h2>Todo comienza<br>con una casualidad...</h2>
+
+    <div class="line"></div>
+
+    <div class="story">
+      Hay miles de personas en el mundo.<br>
+      Miles de lugares por descubrir.<br><br>
+
+      Y, sin embargo, a veces el destino
+      decide cruzar dos caminos que
+      parecen estar demasiado lejos.<br><br>
+
+      Madrid y Valencia.<br>
+      Una distancia. Una historia.<br><br>
+
+      Pero antes de descubrir qué ocurre,
+      tendrás que aceptar una misión.
+    </div>
+
+    <button onclick="alert('Tu primera misión está a punto de desbloquearse... ❤️')">
+      CONTINUAR
+    </button>
+  </div>
+</section>
+
+<script>
+function startGame() {
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("intro").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
