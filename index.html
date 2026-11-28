@@ -3,189 +3,451 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A kilómetros de ti</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A kilómetros de ti ❤️</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080b13;color:#f4f3f5;font-family:Georgia,serif}
-.screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:30px 22px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#20263d,#0c1020 60%,#070910)}
-.stars{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 15% 20%,white 99%,transparent),radial-gradient(2px 2px at 80% 30%,#aabaff 99%,transparent),radial-gradient(1px 1px at 40% 70%,white 99%,transparent),radial-gradient(1px 1px at 90% 80%,white 99%,transparent);background-size:190px 190px;animation:twinkle 4s infinite alternate}
-@keyframes twinkle{from{opacity:.2}to{opacity:.85}}
-.content{position:relative;z-index:1;width:100%;max-width:480px;text-align:center}
-.hidden{display:none!important}
-.eyebrow{font:10px Arial,sans-serif;letter-spacing:4px;color:#aab8e0;text-transform:uppercase}
-h1{font-size:clamp(39px,11vw,62px);font-weight:normal;line-height:1.05;margin:27px 0 16px;text-shadow:0 0 28px #8799cf66}
-h2{font-size:32px;font-weight:normal;line-height:1.2}
-p{font-family:Arial,sans-serif;color:#c5cada;font-size:15px;line-height:1.8}
-.line{width:65px;height:1px;background:#a0b0e1;margin:26px auto}
-button{width:100%;padding:16px;margin-top:12px;background:#151c30;border:1px solid #8799cf;color:white;font:12px Arial,sans-serif;letter-spacing:2px;cursor:pointer;transition:.2s}
-button:active{background:#344263}
-button:hover{background:#27324c}
-button.secondary{background:transparent;border-color:#48516b;color:#c9cee0}
-.card{background:#111827d9;border:1px solid #3c4765;padding:23px;margin:22px 0;text-align:left;border-radius:4px}
-.card p{margin:8px 0}
-.tag{color:#aab8e0;font:10px Arial,sans-serif;letter-spacing:3px}
-.quote{font-size:20px;line-height:1.65;color:#f3f0fa;text-align:center}
-.status{display:flex;justify-content:space-between;font:11px Arial,sans-serif;letter-spacing:1px;color:#aab8e0;margin-bottom:25px}
-.bar{height:4px;background:#252d43;margin-top:10px}
-.fill{height:4px;width:0;background:#aab8e0;transition:.4s}
-.choice{text-align:left;letter-spacing:1px;font-size:12px}
-.note{font-size:12px;color:#8993ae;font-style:italic;margin-top:28px}
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #08090e;
+  color: #f5f0f2;
+  font-family: Georgia, serif;
+  min-height: 100vh;
+}
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding: 35px 22px;
+  max-width: 650px;
+  margin: auto;
+  animation: appear .7s ease;
+}
+
+.screen.active { display: flex; flex-direction: column; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#home {
+  justify-content: center;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 30%, #292037 0%, transparent 65%),
+    #08090e;
+}
+
+h1 {
+  font-size: clamp(36px, 10vw, 58px);
+  letter-spacing: 3px;
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+
+h2 { font-size: 27px; }
+
+.subtitle {
+  color: #c5a6b8;
+  letter-spacing: 4px;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+p {
+  line-height: 1.8;
+  color: #ded8df;
+  font-size: 16px;
+}
+
+.muted { color: #9b929f; font-size: 13px; }
+
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #70516d, transparent);
+  margin: 24px 0;
+}
+
+.card {
+  background: #15141d;
+  border: 1px solid #393041;
+  border-radius: 17px;
+  padding: 20px;
+  margin: 12px 0;
+}
+
+.date {
+  color: #c99bbd;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 11px;
+}
+
+.message {
+  background: #211d2b;
+  border-left: 3px solid #a87a9b;
+  padding: 13px 16px;
+  border-radius: 5px 13px 13px 5px;
+  margin: 12px 0;
+  line-height: 1.7;
+}
+
+.me { border-left-color: #7189a7; }
+
+button {
+  background: #a77c9d;
+  border: none;
+  color: white;
+  padding: 15px 20px;
+  border-radius: 12px;
+  font-size: 15px;
+  cursor: pointer;
+  font-family: inherit;
+  margin-top: 12px;
+  width: 100%;
+}
+
+button.secondary {
+  background: #25222e;
+  border: 1px solid #65536a;
+}
+
+button:active { transform: scale(.98); }
+
+.choice {
+  text-align: left;
+  background: #191722;
+  border: 1px solid #55435d;
+  padding: 17px;
+  margin: 8px 0;
+}
+
+.choice:hover { background: #30243a; }
+
+.tag {
+  color: #c99bbd;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.footer {
+  margin-top: auto;
+  padding-top: 35px;
+  text-align: center;
+  color: #766b7b;
+  font-size: 11px;
+}
 </style>
 </head>
+
 <body>
 
-<div class="stars"></div>
-
-<section class="screen" id="home">
-<div class="content">
-<div class="eyebrow">Una aventura entre dos ciudades</div>
-<h1>A KILÓMETROS<br>DE TI</h1>
-<p>Dos ciudades. Dos caminos.<br>Una historia que todavía no ha terminado.</p>
-<div class="line"></div>
-<p style="letter-spacing:3px">MADRID ✦ VALENCIA</p>
-<button onclick="show('intro')">COMENZAR AVENTURA</button>
-<div class="note">Algunas historias comienzan con un simple mensaje...</div>
-</div>
+<!-- PORTADA -->
+<section id="home" class="screen active">
+  <div class="subtitle">Una historia entre dos ciudades</div>
+  <h1>A KILÓMETROS<br>DE TI</h1>
+  <p>Valencia · Madrid</p>
+  <div class="divider"></div>
+  <p>Dos personas. Dos ciudades.<br>Una casualidad que quizá no lo era tanto.</p>
+  <p class="muted">Algunas historias empiezan con un simple mensaje.</p>
+  <button onclick="showScreen('intro')">COMENZAR ❤️</button>
+  <div class="footer">UNA HISTORIA INTERACTIVA</div>
 </section>
 
-<section class="screen hidden" id="intro">
-<div class="content">
-<div class="eyebrow">Prólogo · Dos caminos</div>
-<h2>Todo comenzó con un mensaje...</h2>
-<div class="line"></div>
-<p>Hay encuentros que parecen casualidad. Personas que aparecen cuando menos te lo esperas.</p>
-<p>Dos ciudades separadas por kilómetros. Y dos personas que, sin saberlo, estaban a punto de comenzar algo diferente.</p>
-<p>Pero esta historia tiene un pequeño detalle...</p>
-<div class="card">
-<p class="quote">«Tú fuiste quien escribió primero, Okarun».</p>
-</div>
-<button onclick="show('character')">DESCUBRIR MI PERSONAJE</button>
-</div>
+<!-- INTRODUCCIÓN -->
+<section id="intro" class="screen">
+  <div class="tag">Prólogo</div>
+  <h2>Todo comienza con una casualidad...</h2>
+  <p>
+    Ella está en Valencia. Él está en Madrid.
+    No se conocen demasiado, pero un día sus caminos
+    se cruzan a través de una pantalla.
+  </p>
+  <p>
+    Al principio solo son mensajes, preguntas,
+    gustos compartidos y conversaciones que poco
+    a poco empiezan a ocupar un lugar en sus días.
+  </p>
+  <div class="card">
+    <p><i>Esta es vuestra historia. Los recuerdos reales
+    se mantienen como ocurrieron. Lo que venga después
+    dependerá de tus decisiones.</i></p>
+  </div>
+  <button onclick="showScreen('chapter1')">CONTINUAR</button>
 </section>
 
-<section class="screen hidden" id="character">
-<div class="content">
-<div class="eyebrow">Registro de jugador</div>
-<h2>Tu identidad</h2>
-<div class="card">
-<div class="tag">PROTAGONISTA</div>
-<h2>Mi Okarun</h2>
-<p>Ubicación: Madrid</p>
-<p>Estado: Aventura iniciada</p>
-<p>Objetivo: Descubrir quién está detrás de esta historia.</p>
-</div>
-<div class="card">
-<div class="tag">PERSONAJE MISTERIOSO</div>
-<h2>Mi Minion</h2>
-<p>Ubicación: Valencia</p>
-<p>Estado: Observando desde la distancia</p>
-<p>Objetivo: Dejar pistas sin revelar todos sus secretos.</p>
-</div>
-<button onclick="show('mission')">ACEPTAR MI DESTINO</button>
-</div>
+<!-- PRIMER DÍA -->
+<section id="chapter1" class="screen">
+  <div class="date">Día 1 · Por la noche</div>
+  <h2>Un mensaje inesperado</h2>
+
+  <p>Todo empieza hablando por TikTok. Él toma la iniciativa y empieza a conocerte.</p>
+
+  <div class="message">
+    <b>Él:</b><br>
+    Te pregunta por tus gustos, tus aficiones y tus animes favoritos.
+  </div>
+
+  <div class="message me">
+    <b>Tú:</b><br>
+    Le cuentas que te gustan One Piece y Sword Art Online, entre otros.
+  </div>
+
+  <p>La conversación continúa y llega una pregunta un poco más personal.</p>
+
+  <div class="message">
+    <b>Él:</b><br>
+    Te pregunta qué metas tienes en la vida.
+  </div>
+
+  <div class="message me">
+    <b>Tú:</b><br>
+    Aprender a tatuar, ser feliz e ir a Corea y Japón.
+  </div>
+
+  <div class="message">
+    <b>Él:</b><br>
+    «Yo quiero ir a Corea y a Japón. Ser feliz, wow, pues intentaré ayudarte en eso».
+  </div>
+
+  <div class="message me">
+    <b>Tú:</b><br>
+    «Bueno».
+  </div>
+
+  <p>La conversación sigue. Él quiere saber más cosas de ti.</p>
+
+  <button onclick="showScreen('chapter2')">SEGUIR CONOCIÉNDOLO</button>
 </section>
 
-<section class="screen hidden" id="mission">
-<div class="content">
-<div class="status">
-<span>NIVEL 01 · MI OKARUN</span>
-<span id="xp">0 XP</span>
-</div>
-<div class="bar"><div class="fill" id="progress"></div></div>
-<div class="eyebrow">Misión 001</div>
-<h2>El primer movimiento</h2>
-<p>Una notificación aparece en tu teléfono. El remitente es alguien que parece tener algo que decir.</p>
-<div class="card">
-<div class="tag">MENSAJE RECUPERADO · TIKTOK</div>
-<p class="quote">«Pensaba que ya no quedaban cosas interesantes... pero veo que me equivocaba».</p>
-<p style="text-align:right;font-size:11px">— Mi Okarun</p>
-</div>
-<p>La primera pista está delante de ti. ¿Qué decides hacer?</p>
-<button class="choice" onclick="choose('search')">INVESTIGAR EL MENSAJE</button>
-<button class="choice secondary" onclick="choose('memory')">BUSCAR EN LOS RECUERDOS</button>
-</div>
+<!-- DISCORD -->
+<section id="chapter2" class="screen">
+  <div class="date">Día 1 · Más tarde</div>
+  <h2>¿Una partida?</h2>
+
+  <p>Él te pregunta si tienes Discord y si jugáis para poder hablar mientras estáis en partida.</p>
+
+  <p>Te cuenta que trabaja, pero que puede guardarse unas partidas contigo.</p>
+
+  <div class="message">
+    <b>Él:</b><br>
+    Quiere pasar un rato contigo y conocerte más.
+  </div>
+
+  <div class="message me">
+    <b>Tú:</b><br>
+    Le explicas que no tienes mucha experiencia hablando con gente.
+  </div>
+
+  <p>También te dice que pareces interesante, friki, y que eso le gusta.</p>
+
+  <div class="message me">
+    <b>Tú:</b><br>
+    Le respondes con un sticker de One Piece bailando.
+  </div>
+
+  <p>Finalmente jugáis juntos. La partida es divertida y habláis bastante. Él va sacando conversación y tú todavía eres un poquito fría y reservada.</p>
+
+  <button onclick="showScreen('chapter3')">AL DÍA SIGUIENTE</button>
 </section>
 
-<section class="screen hidden" id="archive">
-<div class="content">
-<div class="status">
-<span>ARCHIVO DESBLOQUEADO</span>
-<span id="xp2">50 XP</span>
-</div>
-<div class="eyebrow">Archivo secreto · Hace un año</div>
-<h2>Una pista olvidada</h2>
-<p>Al investigar los mensajes antiguos, aparece una conversación que llevaba demasiado tiempo esperando.</p>
-<div class="card">
-<div class="tag">MENSAJE ANTIGUO</div>
-<p class="quote">«No sé qué me gustan más, si tus ojos o tus labios».</p>
-<p style="text-align:right;font-size:11px">— Mi Okarun</p>
-</div>
-<p>Un año antes de que comenzara esta nueva aventura, ya había una pequeña historia esperando a ser descubierta.</p>
-<p>Puede que lo recuerdes. Puede que no. Pero Mi Minion sí lo recuerda.</p>
-<button onclick="show('decision')">CONTINUAR INVESTIGANDO</button>
-</div>
+<!-- SEGUNDO DÍA -->
+<section id="chapter3" class="screen">
+  <div class="date">Día 2 · Por la tarde</div>
+  <h2>Un pequeño detalle</h2>
+
+  <p>Él vuelve a escribirte para jugar, recordando lo que habíais hablado.</p>
+
+  <p>Pero esta vez no te encuentras bien y se lo cuentas.</p>
+
+  <div class="message">
+    <b>Él:</b><br>
+    Te pregunta si estás bien y te manda un sticker triste.
+  </div>
+
+  <div class="message me">
+    <b>Tú:</b><br>
+    Le cuentas lo que te duele.
+  </div>
+
+  <div class="message">
+    <b>Él:</b><br>
+    «Bueno, entonces descansaaaa, ten una linda noche ✨».
+  </div>
+
+  <div class="message me">
+    <b>Tú:</b><br>
+    «Igualmente».
+  </div>
+
+  <p>La conversación termina por esa noche.</p>
+
+  <button onclick="showScreen('chapter4')">AL DÍA SIGUIENTE</button>
 </section>
 
-<section class="screen hidden" id="decision">
-<div class="content">
-<div class="eyebrow">Misión 002 · Una elección</div>
-<h2>¿Qué harás con este recuerdo?</h2>
-<p>Has encontrado algo que quizá creías olvidado. Ahora tienes que decidir cómo responder.</p>
-<button class="choice" onclick="finish('atrevido')">SEGUIRLE EL JUEGO A MI MINION</button>
-<button class="choice" onclick="finish('misterio')">HACER COMO SI NO HUBIERA PASADO NADA</button>
-<button class="choice secondary" onclick="finish('recuerdo')">RECONOCER QUE TODAVÍA LO RECUERDO</button>
-</div>
+<!-- BUENOS DÍAS -->
+<section id="chapter4" class="screen">
+  <div class="date">Día 3 · Por la mañana</div>
+  <h2>Buenos días...</h2>
+
+  <div class="message">
+    <b>Él:</b><br>
+    «Buenos díasss, espero que hayas descansado y estés llenita de energías, ten muy lindo día».
+  </div>
+
+  <div class="message me">
+    <b>Tú:</b><br>
+    «Buenos días, al contrario dormí fatal y estoy súper cansada. Igualmente, que tengas un lindo día».
+  </div>
+
+  <p>Él se acuerda de que te encontrabas mal.</p>
+
+  <div class="message">
+    <b>Él:</b><br>
+    «¿Y tu tripita?»
+  </div>
+
+  <p>También te cuenta que está en el gimnasio y que tiene mucha hambre.</p>
+
+  <div class="message me">
+    <b>Tú:</b><br>
+    Le dices que estás mejor y le das ánimos con el gimnasio.
+  </div>
+
+  <div class="message">
+    <b>Él:</b><br>
+    «Gracias, me avisas si quieres hacer algo guapísima».
+  </div>
+
+  <button onclick="showScreen('chapter5')">VER QUÉ PASÓ DESPUÉS</button>
 </section>
 
-<section class="screen hidden" id="ending">
-<div class="content">
-<div class="eyebrow">Capítulo 01 · Completado</div>
-<h2>Hay historias que vuelven...</h2>
-<div class="line"></div>
-<p id="response"></p>
-<div class="card">
-<p class="quote">«Y pensar que todo empezó con un mensaje...»</p>
-<p style="text-align:center">— Mi Minion</p>
-</div>
-<div class="status">
-<span>EXPERIENCIA CONSEGUIDA</span>
-<span>150 XP</span>
-</div>
-<div class="bar"><div class="fill" style="width:100%"></div></div>
-<h2 style="font-size:23px">Capítulo 02</h2>
-<p>La distancia entre Madrid y Valencia esconde más secretos de los que imaginas.</p>
-<button onclick="alert('El siguiente capítulo se está preparando. ¡La aventura continúa!')">VER SIGUIENTE CAPÍTULO</button>
-<div class="note">Continuará...</div>
-</div>
+<!-- PRIMERA SERIE -->
+<section id="chapter5" class="screen">
+  <div class="date">Día 3 · Más tarde</div>
+  <h2>Una serie juntos</h2>
+
+  <p>Después de hablar, él te pregunta qué te apetece hacer.</p>
+
+  <p>Tú propones ver una serie.</p>
+
+  <div class="card">
+    <p>Os conectáis por Discord y empezáis a verla juntos.</p>
+    <p>La mayor parte del tiempo estáis viendo la serie y habláis de vez en cuando.</p>
+  </div>
+
+  <p>No hace falta que ocurra nada extraordinario. A veces basta con compartir un rato.</p>
+
+  <button onclick="showScreen('chapter6')">CONTINUAR</button>
+</section>
+
+<!-- WHATSAPP -->
+<section id="chapter6" class="screen">
+  <div class="date">El siguiente paso</div>
+  <h2>Un número de teléfono</h2>
+
+  <p>Después de hablar sobre ver algo juntos, él te pide directamente tu número de teléfono.</p>
+
+  <div class="message">
+    <b>Él:</b><br>
+    Te pide tu número para hablar por WhatsApp.
+  </div>
+
+  <div class="card">
+    <p>Hasta ahora os habíais conocido por TikTok, habíais jugado por Discord y habíais compartido vuestra primera serie.</p>
+    <p>Ahora también podéis hablar por WhatsApp.</p>
+  </div>
+
+  <p>La historia acaba de abrir una nueva puerta.</p>
+
+  <button onclick="showScreen('decision')">¿QUÉ PASA AHORA? ❤️</button>
+</section>
+
+<!-- INICIO DE LA PARTE INTERACTIVA -->
+<section id="decision" class="screen">
+  <div class="tag">Tu historia continúa</div>
+  <h2>Un nuevo mensaje</h2>
+
+  <p>
+    Ya tenéis WhatsApp. Es una nueva tarde y tu móvil
+    se ilumina con una notificación suya.
+  </p>
+
+  <div class="message">
+    <b>Él:</b><br>
+    «Eyyyy, ¿qué haces?»
+  </div>
+
+  <p>¿Cómo decides contestarle?</p>
+
+  <button class="choice" onclick="choose('natural')">
+    «Holaaa, aquí tranquila, ¿y tú?»
+  </button>
+
+  <button class="choice" onclick="choose('fria')">
+    «Nada, ¿qué pasa?»
+  </button>
+
+  <button class="choice" onclick="choose('cariñosa')">
+    «Holaaaa, qué tal? ❤️»
+  </button>
+
+  <div id="reaction"></div>
 </section>
 
 <script>
-let experience=0;
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(screen => {
+    screen.classList.remove('active');
+  });
 
-function show(id){
- document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));
- document.getElementById(id).classList.remove('hidden');
- window.scrollTo(0,0);
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
 }
 
-function choose(choice){
- experience=50;
- document.getElementById('xp').textContent=experience+' XP';
- document.getElementById('progress').style.width='33%';
- show('archive');
- document.getElementById('xp2').textContent=experience+' XP';
-}
+function choose(answer) {
+  const reaction = document.getElementById('reaction');
 
-function finish(choice){
- let messages={
- atrevido:'Parece que Okarun no tiene miedo de seguir el juego. Mi Minion tiene preparada otra sorpresa.',
- misterio:'A veces los misterios son más divertidos cuando no se resuelven demasiado rápido. Mi Minion sonríe desde Valencia.',
- recuerdo:'Hay mensajes que se quedan guardados, aunque pase un año. Y quizá algunos merecen una segunda oportunidad.'
- };
- document.getElementById('response').textContent=messages[choice];
- show('ending');
+  let message = '';
+
+  if (answer === 'natural') {
+    message = 'Él: «Pues aquí, acordándome de ti un ratito JAJAJA».';
+  }
+
+  if (answer === 'fria') {
+    message = 'Él: «JAJAJA nada malo, solo quería hablar contigo».';
+  }
+
+  if (answer === 'cariñosa') {
+    message = 'Él: «Mucho mejor ahora que apareces tú».';
+  }
+
+  reaction.innerHTML = `
+    <div class="divider"></div>
+    <div class="message">${message}</div>
+    <p>Esta conversación es una continuación ficticia.
+    Tus decisiones irán construyendo lo que sucede después.</p>
+    <button onclick="showScreen('next')">CONTINUAR</button>
+  `;
+
+  if (!document.getElementById('next')) {
+    const next = document.createElement('section');
+    next.id = 'next';
+    next.className = 'screen';
+    next.innerHTML = `
+      <div class="tag">La historia continúa</div>
+      <h2>Una nueva etapa ❤️</h2>
+      <p>Ahora empieza vuestra historia interactiva.</p>
+      <button onclick="showScreen('decision')">VOLVER A ELEGIR</button>
+    `;
+    document.body.appendChild(next);
+  }
 }
 </script>
+
 </body>
 </html>
